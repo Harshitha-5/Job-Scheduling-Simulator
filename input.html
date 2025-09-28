@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Jobs - Job Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Input Jobs</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> > Input Jobs
+            </nav>
+        </header>
+        
+        <main>
+            <form id="jobForm" class="job-form">
+                <div class="form-section">
+                    <h2>Enter Job Details</h2>
+                    <div id="jobRows">
+                        <div class="job-row">
+                            <div class="input-group">
+                                <label for="jobName1">Job Name:</label>
+                                <input type="text" id="jobName1" name="jobName" required placeholder="e.g., Task A">
+                            </div>
+                            <div class="input-group">
+                                <label for="deadline1">Deadline:</label>
+                                <input type="number" id="deadline1" name="deadline" required min="1" placeholder="e.g., 3">
+                            </div>
+                            <div class="input-group">
+                                <label for="profit1">Profit:</label>
+                                <input type="number" id="profit1" name="profit" required min="0" step="0.01" placeholder="e.g., 50.00">
+                            </div>
+                            <button type="button" class="remove-row" onclick="removeJobRow(this)" disabled>Remove</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="addJobBtn" class="btn secondary">Add Another Job</button>
+                        <button type="button" id="resetBtn" class="btn warning">Reset All</button>
+                    </div>
+                </div>
+                
+                <div class="submit-section">
+                    <button type="submit" class="btn primary">Schedule Jobs</button>
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+                </div>
+            </form>
+            
+            <div class="navigation">
+                <a href="index.html" class="nav-button secondary">Back to Home</a>
+                <a href="result.html" class="nav-button secondary">View Results</a>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

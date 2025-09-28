@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Job Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Scheduling Results</h1>
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a> > <a href="input.html">Input Jobs</a> > Results
+            </nav>
+        </header>
+        
+        <main>
+            <div id="loadingMessage" class="loading-message">
+                <p>Loading results...</p>
+            </div>
+            
+            <div id="noResultsMessage" class="no-results" style="display: none;">
+                <h2>No Results Available</h2>
+                <p>Please go to the input page and schedule some jobs first.</p>
+                <a href="input.html" class="btn primary">Input Jobs</a>
+            </div>
+            
+            <div id="resultsContent" class="results-content" style="display: none;">
+                <div class="results-summary">
+                    <h2>Optimal Schedule Found</h2>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Jobs Scheduled:</span>
+                            <span id="scheduledCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Maximum Profit:</span>
+                            <span id="totalProfit" class="stat-value">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="schedule-visualization">
+                    <h3>Time Slot Schedule</h3>
+                    <div id="timeSlots" class="time-slots"></div>
+                </div>
+                
+                <div class="scheduled-jobs">
+                    <h3>Scheduled Jobs Details</h3>
+                    <table id="jobsTable" class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Time Slot</th>
+                                <th>Job Name</th>
+                                <th>Deadline</th>
+                                <th>Profit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="unscheduled-jobs" id="unscheduledSection" style="display: none;">
+                    <h3>Unscheduled Jobs</h3>
+                    <table id="unscheduledTable" class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Job Name</th>
+                                <th>Deadline</th>
+                                <th>Profit</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody id="unscheduledTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <a href="input.html" class="nav-button primary">Schedule More Jobs</a>
+                <a href="index.html" class="nav-button secondary">Back to Home</a>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
